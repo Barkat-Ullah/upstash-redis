@@ -1,0 +1,21 @@
+model Task {
+    id          String   @id @default(auto()) @map("_id") @db.ObjectId
+    userId      String   @db.ObjectId
+    title       String
+    description String?
+    files       String?
+    status      Status   @default(Pending)
+    isDeleted   Boolean  @default(false)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    // relation
+    user        User     @relation("TaskUser", fields: [userId], references: [id])
+
+    @@map("tasks")
+}
+
+enum Status {
+    Pending
+    Complete
+    Canceled
+}
